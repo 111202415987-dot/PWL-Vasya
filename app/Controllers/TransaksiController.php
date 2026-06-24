@@ -14,7 +14,7 @@ class TransaksiController extends BaseController
 
     public function __construct()
     {
-        helper(['number', 'form']);
+        helper(['number', 'form', 'DiskonHelper']);
         $this->cart                   = service('cart');
         $this->transactionModel       = new TransactionModel();
         $this->transactionDetailModel = new TransactionDetailModel();
@@ -99,9 +99,15 @@ class TransaksiController extends BaseController
 
     public function checkout()
     {
+        $total = $this->cart->total();
+        $diskon = hitung_diskon($total);
+        $diskon_persen = get_diskon_persen($total);
+
         $data = [
-            'items' => $this->cart->contents(),
-            'total' => $this->cart->total(),
+            'items'         => $this->cart->contents(),
+            'total'         => $total,
+            'diskon'        => $diskon,
+            'diskon_persen' => $diskon_persen,
         ];
 
         return view('v_checkout', $data);
@@ -177,12 +183,14 @@ class TransaksiController extends BaseController
         }
 
         $ongkir = (int) $this->request->getPost('ongkir');
+        $diskon = hitung_diskon($subtotal);
 
         $transaction = [
             'username'    => $this->request->getPost('username'),
             'alamat'      => $this->request->getPost('alamat'),
             'ongkir'      => $ongkir,
-            'total_harga' => $subtotal + $ongkir,
+            'diskon'      => $diskon,
+            'total_harga' => $subtotal - $diskon + $ongkir,
             'status'      => 0,
         ];
 

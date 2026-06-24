@@ -82,10 +82,15 @@
           <td>Subtotal</td>
           <td><?php echo number_to_currency($total, 'IDR') ?></td>
       </tr>
+      <tr class="text-danger" id="diskon_row">
+          <td colspan="2"></td>
+          <td>Diskon (<?= $diskon_persen ?>%)</td>
+          <td>-<?php echo number_to_currency($diskon, 'IDR') ?></td>
+      </tr>
       <tr>
           <td colspan="2"></td>
           <td>Total</td>
-          <td><span id="total"><?php echo number_to_currency($total, 'IDR') ?></span></td>
+          <td><span id="total"><?php echo number_to_currency($total - $diskon, 'IDR') ?></span></td>
       </tr>
   </tbody>
 </table>
@@ -97,10 +102,11 @@
 $(document).ready(function() {
     let ongkir = 0;
     let subtotal = <?php echo $total ?>;
+    let diskon = <?php echo $diskon ?>;
     hitungTotal();
 
     function hitungTotal() {
-        let total = subtotal + ongkir;
+        let total = subtotal - diskon + ongkir;
 
         $("#ongkir").val(ongkir);
         $("#total").text(`IDR ${total.toLocaleString('id-ID')}`);

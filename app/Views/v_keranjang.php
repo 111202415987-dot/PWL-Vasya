@@ -12,7 +12,7 @@ if (session()->getFlashData('success')) {
 ?>
 <?= form_open('keranjang/edit') ?>
 <!-- Table with stripped rows -->
-<table class="table datatable">
+<table class="table">
     <thead>
         <tr>
             <th scope="col">Nama</th>
