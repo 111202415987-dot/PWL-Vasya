@@ -44,6 +44,16 @@
         'readonly' => true]) ?>
 </div>
 <div class="col-12">
+    <?php echo form_label('Kode Kupon', 'kupon_code', ['class' => 'form-label']) ?>
+    <?php echo form_input([
+            'name'        => 'kupon_code',
+            'id'          => 'kupon_code',
+            'class'       => 'form-control',
+            'placeholder' => 'Masukkan kode kupon jika ada'
+    ]) ?>
+    <small class="text-muted">Tersedia: HEMAT (15%), SUPER (20%)</small>
+</div>
+<div class="col-12">
     <?php echo form_submit(
             'submit',
             'Buat Pesanan',
@@ -81,11 +91,39 @@
           <td colspan="2"></td>
           <td>Subtotal</td>
           <td><?php echo number_to_currency($total, 'IDR') ?></td>
+<<<<<<< Updated upstream
       </tr>
       <tr>
           <td colspan="2"></td>
           <td>Total</td>
           <td><span id="total"><?php echo number_to_currency($total, 'IDR') ?></span></td>
+=======
+       </tr>
+      <tr class="text-danger" id="diskon_kupon_row">
+          <td colspan="2"></td>
+          <td>Diskon Kupon</td>
+          <td><span id="diskon_kupon_val">-<?php echo number_to_currency($diskon_kupon, 'IDR') ?> (0%)</span></td>
+      </tr>
+      <tr id="biaya_admin_row">
+          <td colspan="2"></td>
+          <td>Biaya Admin</td>
+          <td><span id="biaya_admin_val"><?php echo number_to_currency($biaya_admin, 'IDR') ?></span></td>
+      </tr>
+      <tr class="text-success" id="cashback_row">
+          <td colspan="2"></td>
+          <td>Cashback</td>
+          <td><span id="cashback_val"><?php echo number_to_currency($cashback, 'IDR') ?></span></td>
+      </tr>
+      <tr class="text-info" id="subtotal_adjusted_row">
+          <td colspan="2"></td>
+          <td>Subtotal (+Admin-Kupon)</td>
+          <td><span id="subtotal_adjusted_val"><?php echo number_to_currency($total - $diskon_kupon + $biaya_admin, 'IDR') ?></span></td>
+      </tr>
+      <tr>
+          <td colspan="2"></td>
+          <td><strong>Grand Total (incl. Ongkir)</strong></td>
+          <td><strong><span id="total"><?php echo number_to_currency($total - $diskon_kupon + $biaya_admin, 'IDR') ?></span></strong></td>
+>>>>>>> Stashed changes
       </tr>
   </tbody>
 </table>
@@ -99,13 +137,42 @@ $(document).ready(function() {
     let subtotal = <?php echo $total ?>;
     hitungTotal();
 
+    function formatRupiah(value) {
+        return `IDR ${Math.round(value).toLocaleString('id-ID')}`;
+    }
+
     function hitungTotal() {
+<<<<<<< Updated upstream
         let total = subtotal + ongkir;
+=======
+        let couponInput = $("#kupon_code").val().trim().toUpperCase();
+        let couponPercent = 0;
+        if (couponInput === 'HEMAT') {
+            couponPercent = 15;
+        } else if (couponInput === 'SUPER') {
+            couponPercent = 20;
+        }
+
+        let diskon_kupon = subtotal * (couponPercent / 100);
+        let biaya_admin = subtotal * (subtotal <= 20000000 ? 0.005 : 0.0075);
+        let cashback = subtotal > 10000000 ? subtotal * 0.02 : 0;
+        let subtotal_adjusted = subtotal - diskon_kupon + biaya_admin;
+        let total = subtotal_adjusted + ongkir;
+
+        $("#diskon_kupon_val").text(`-${formatRupiah(diskon_kupon)} (${couponPercent}%)`);
+        $("#biaya_admin_val").text(formatRupiah(biaya_admin));
+        $("#cashback_val").text(formatRupiah(cashback));
+        $("#subtotal_adjusted_val").text(formatRupiah(subtotal_adjusted));
+        $("#total").text(formatRupiah(total));
+>>>>>>> Stashed changes
 
         $("#ongkir").val(ongkir);
-        $("#total").text(`IDR ${total.toLocaleString('id-ID')}`);
         $("#total_harga").val(total);
     }
+
+    $("#kupon_code").on('input', function() {
+        hitungTotal();
+    });
 
 	$('#kelurahan').select2({
 	    placeholder: 'Cari daerah tujuan',
