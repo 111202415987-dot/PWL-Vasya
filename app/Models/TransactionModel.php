@@ -12,11 +12,7 @@ class TransactionModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = true;
     protected $protectFields    = true;
-<<<<<<< Updated upstream
-    protected $allowedFields    = ['username', 'total_harga', 'alamat', 'ongkir', 'status'];
-=======
     protected $allowedFields    = ['username', 'total_harga', 'alamat', 'ongkir', 'status', 'diskon', 'biaya_admin', 'kupon_code', 'diskon_kupon', 'cashback'];
->>>>>>> Stashed changes
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

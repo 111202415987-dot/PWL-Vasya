@@ -91,13 +91,6 @@
           <td colspan="2"></td>
           <td>Subtotal</td>
           <td><?php echo number_to_currency($total, 'IDR') ?></td>
-<<<<<<< Updated upstream
-      </tr>
-      <tr>
-          <td colspan="2"></td>
-          <td>Total</td>
-          <td><span id="total"><?php echo number_to_currency($total, 'IDR') ?></span></td>
-=======
        </tr>
       <tr class="text-danger" id="diskon_kupon_row">
           <td colspan="2"></td>
@@ -123,7 +116,6 @@
           <td colspan="2"></td>
           <td><strong>Grand Total (incl. Ongkir)</strong></td>
           <td><strong><span id="total"><?php echo number_to_currency($total - $diskon_kupon + $biaya_admin, 'IDR') ?></span></strong></td>
->>>>>>> Stashed changes
       </tr>
   </tbody>
 </table>
@@ -142,9 +134,6 @@ $(document).ready(function() {
     }
 
     function hitungTotal() {
-<<<<<<< Updated upstream
-        let total = subtotal + ongkir;
-=======
         let couponInput = $("#kupon_code").val().trim().toUpperCase();
         let couponPercent = 0;
         if (couponInput === 'HEMAT') {
@@ -164,7 +153,6 @@ $(document).ready(function() {
         $("#cashback_val").text(formatRupiah(cashback));
         $("#subtotal_adjusted_val").text(formatRupiah(subtotal_adjusted));
         $("#total").text(formatRupiah(total));
->>>>>>> Stashed changes
 
         $("#ongkir").val(ongkir);
         $("#total_harga").val(total);

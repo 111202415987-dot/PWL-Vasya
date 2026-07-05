@@ -14,11 +14,7 @@ class TransaksiController extends BaseController
 
     public function __construct()
     {
-<<<<<<< Updated upstream
-        helper(['number', 'form']);
-=======
         helper(['number', 'form', 'DiskonHelper', 'TransaksiHelper']);
->>>>>>> Stashed changes
         $this->cart                   = service('cart');
         $this->transactionModel       = new TransactionModel();
         $this->transactionDetailModel = new TransactionDetailModel();
@@ -103,11 +99,6 @@ class TransaksiController extends BaseController
 
     public function checkout()
     {
-<<<<<<< Updated upstream
-        $data = [
-            'items' => $this->cart->contents(),
-            'total' => $this->cart->total(),
-=======
         $total = $this->cart->total();
         $biaya_admin = hitung_biaya_admin($total);
         $diskon_kupon = 0; // default coupon code is empty
@@ -119,7 +110,6 @@ class TransaksiController extends BaseController
             'biaya_admin'  => $biaya_admin,
             'diskon_kupon' => $diskon_kupon,
             'cashback'     => $cashback,
->>>>>>> Stashed changes
         ];
 
         return view('v_checkout', $data);
@@ -195,7 +185,6 @@ class TransaksiController extends BaseController
         }
 
         $ongkir = (int) $this->request->getPost('ongkir');
-<<<<<<< Updated upstream
 
         $transaction = [
             'username'    => $this->request->getPost('username'),
@@ -203,24 +192,6 @@ class TransaksiController extends BaseController
             'ongkir'      => $ongkir,
             'total_harga' => $subtotal + $ongkir,
             'status'      => 0,
-=======
-        $kupon_code = $this->request->getPost('kupon_code');
-
-        $biaya_admin = hitung_biaya_admin($subtotal);
-        $diskon_kupon = hitung_diskon_kupon($subtotal, $kupon_code);
-        $cashback = hitung_cashback($subtotal);
-
-        $transaction = [
-            'username'     => $this->request->getPost('username'),
-            'alamat'       => $this->request->getPost('alamat'),
-            'ongkir'       => $ongkir,
-            'biaya_admin'  => $biaya_admin,
-            'kupon_code'   => empty($kupon_code) ? null : $kupon_code,
-            'diskon_kupon' => $diskon_kupon,
-            'cashback'     => $cashback,
-            'total_harga'  => $subtotal - $diskon_kupon + $biaya_admin + $ongkir,
-            'status'       => 0,
->>>>>>> Stashed changes
         ];
 
         // insert transaction
